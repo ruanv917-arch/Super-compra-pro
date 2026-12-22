@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Compras De Casa",
+    "slug": "compras-de-casa",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.comprasdecasa.app",
+      "versionCode": 1
+    }
+  }
+}
