@@ -8,6 +8,11 @@
     "android": {
       "package": "com.comprasdecasa.app",
       "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "0a44c00a-032b-4448-bb78-fd5c04948983"
+      }
     }
   }
 }
