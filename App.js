@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Combustivel from './src/Combustivel';
+import Despesas from './src/Despesas';
 
 const CHAVE = 'superCompra';
 
@@ -430,6 +431,12 @@ export default function App() {
         <TouchableOpacity style={styles.botaoPrincipal} onPress={() => setTelaAtiva('Combustivel')}>
           <Text style={styles.botaoPrincipalTexto}>⛽ COMBUSTÍVEL</Text>
         </TouchableOpacity>
+        <TouchableOpacity style={styles.botaoPrincipal} onPress={() => setTelaAtiva('Despesas')}>
+          <Text style={styles.botaoPrincipalTexto}>💳 MINHAS DESPESAS</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.botaoPrincipal} onPress={() => setTelaAtiva('Relatorios')}>
+          <Text style={styles.botaoPrincipalTexto}>📊 RELATÓRIOS</Text>
+        </TouchableOpacity>
       </>
     );
   }
@@ -678,6 +685,8 @@ export default function App() {
         {telaAtiva === 'Historico' && telaHistorico()}
         {telaAtiva === 'Relatorios' && telaRelatorios()}
         {telaAtiva === 'Combustivel' && <Combustivel s={styles} />}
+        {telaAtiva === 'Despesas' && <Despesas s={styles} />}
+        {telaAtiva === 'Relatorios' && <Despesas s={styles} relatorio />}
       </ScrollView>
 
       <View style={styles.menu}>
@@ -685,6 +694,7 @@ export default function App() {
           { id: 'Inicio', icone: '⌂', nome: 'Início' },
           { id: 'Compras', icone: '🛒', nome: 'Compras' },
           { id: 'Combustivel', icone: '⛽', nome: 'Combustível' },
+          { id: 'Despesas', icone: '💳', nome: 'Despesas' },
           { id: 'Historico', icone: '📋', nome: 'Histórico' },
           { id: 'Relatorios', icone: '📊', nome: 'Relatórios' }
         ].map(item => (

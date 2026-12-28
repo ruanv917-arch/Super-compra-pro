@@ -4,7 +4,8 @@
       "node": "22.14.0",
       "distribution": "internal",
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "image": "sdk-54"
       }
     }
   }
