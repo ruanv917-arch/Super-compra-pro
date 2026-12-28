@@ -1,3 +1,4 @@
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import React, { useState, useEffect } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity,
@@ -9,7 +10,7 @@ import Despesas from './src/Despesas';
 
 const CHAVE = 'superCompra';
 
-export default function App() {
+function Principal() {
   const [nome, setNome] = useState('');
   const [quantidade, setQuantidade] = useState('1');
   const [preco, setPreco] = useState('');
@@ -216,7 +217,7 @@ export default function App() {
   function cabecalho(titulo, subtitulo) {
     return (
       <View style={styles.cabecalho}>
-        <Text style={styles.logo}>COMPRAS DE CASA</Text>
+        <Text style={styles.logo}>MEUS GASTOS</Text>
         <Text style={styles.titulo}>{titulo}</Text>
         <Text style={styles.subtitulo}>{subtitulo}</Text>
       </View>
@@ -660,7 +661,7 @@ export default function App() {
   if (!carregado) {
     return (
       <View style={styles.carregando}>
-        <Text style={styles.logo}>COMPRAS DE CASA</Text>
+        <Text style={styles.logo}>MEUS GASTOS</Text>
         <Text style={styles.textoCinza}>
           Carregando seus dados...
         </Text>
@@ -672,7 +673,7 @@ export default function App() {
     <View style={styles.container}>
       <StatusBar
         backgroundColor="#102544"
-        barStyle="light-content"
+        barStyle="dark-content"
       />
 
       <ScrollView
@@ -720,6 +721,16 @@ export default function App() {
         ))}
       </View>
     </View>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#F2F5FA' }}>
+        <Principal />
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 

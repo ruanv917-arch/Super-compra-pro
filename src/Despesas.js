@@ -130,7 +130,7 @@ export default function Despesas({ s, relatorio }) {
 
   return (
     <View>
-      <View style={s.cabecalho}><Text style={s.logo}>COMPRAS DE CASA</Text><Text style={s.titulo}>Minhas Despesas</Text></View>
+      <View style={s.cabecalho}><Text style={s.logo}>MEUS GASTOS</Text><Text style={s.titulo}>Minhas Despesas</Text></View>
       {seletor}{resumo}
       {card('Renda mensal', <View>
         <TextInput style={s.input} value={renda} onChangeText={setRenda} keyboardType="decimal-pad" placeholder="Ex: 3000,00" />

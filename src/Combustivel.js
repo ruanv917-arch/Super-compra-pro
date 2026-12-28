@@ -110,7 +110,7 @@ export default function Combustivel({ s }) {
 
   return (
     <View>
-      <View style={s.cabecalho}><Text style={s.logo}>COMPRAS DE CASA</Text><Text style={s.titulo}>Combustível</Text></View>
+      <View style={s.cabecalho}><Text style={s.logo}>MEUS GASTOS</Text><Text style={s.titulo}>Combustível</Text></View>
       {db.veiculos.length > 0 && opcoes(db.veiculos.map(x => x.nome), veic.nome, n => { setSel(db.veiculos.find(x => x.nome === n).id); setA(A0()); setV(null); })}
 
       {v ? card(v.id ? 'Editar veículo' : 'Novo veículo', <View>
