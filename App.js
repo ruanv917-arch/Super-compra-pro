@@ -1,3 +1,4 @@
+import { Alert } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import React, { useState, useEffect } from 'react';
 import {
@@ -197,6 +198,16 @@ function Principal() {
     cancelarEdicaoProduto();
     setTelaAtiva('Historico');
     alert('Edição cancelada. A compra original foi mantida.');
+  }
+
+  function excluirCompra(id) {
+    Alert.alert('Excluir compra', 'Apagar esta compra do histórico?', [
+      { text: 'Cancelar' },
+      { text: 'Excluir', style: 'destructive', onPress: () => {
+        setHistorico(atual => atual.filter(c => c.id !== id));
+        if (compraEditandoId === id) { setCompraEditandoId(null); setProdutos([]); }
+      } }
+    ]);
   }
 
   const totalHistorico = historico.reduce(
@@ -587,6 +598,9 @@ function Principal() {
                   ✏️ REABRIR PARA EDITAR
                 </Text>
               </TouchableOpacity>
+              <TouchableOpacity style={styles.botaoCancelarEdicao} onPress={() => excluirCompra(compra.id)}>
+                <Text style={styles.botaoExcluirTexto}>🗑️ EXCLUIR COMPRA</Text>
+              </TouchableOpacity>
             </View>
           ))
         )}
@@ -673,7 +687,7 @@ function Principal() {
     <View style={styles.container}>
       <StatusBar
         backgroundColor="#102544"
-        barStyle="dark-content"
+        barStyle="light-content"
       />
 
       <ScrollView
@@ -727,7 +741,7 @@ function Principal() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: '#F2F5FA' }}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#121418' }}>
         <Principal />
       </SafeAreaView>
     </SafeAreaProvider>
@@ -737,7 +751,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F2F5FA'
+    backgroundColor: '#121418'
   },
   conteudo: {
     flex: 1,
@@ -745,7 +759,7 @@ const styles = StyleSheet.create({
   },
   carregando: {
     flex: 1,
-    backgroundColor: '#F2F5FA',
+    backgroundColor: '#121418',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12
@@ -755,13 +769,13 @@ const styles = StyleSheet.create({
     paddingBottom: 20
   },
   logo: {
-    color: '#102544',
+    color: '#F1F4F9',
     fontSize: 17,
     fontWeight: '900',
     letterSpacing: 1
   },
   titulo: {
-    color: '#102544',
+    color: '#F1F4F9',
     fontSize: 27,
     fontWeight: '800',
     marginTop: 17
@@ -772,7 +786,7 @@ const styles = StyleSheet.create({
     marginTop: 5
   },
   cardTotal: {
-    backgroundColor: '#102F56',
+    backgroundColor: '#172E4F',
     borderRadius: 20,
     padding: 23,
     marginBottom: 17
@@ -803,38 +817,38 @@ const styles = StyleSheet.create({
     marginTop: 8
   },
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#1C2027',
     borderRadius: 18,
     padding: 18,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#E7ECF3'
+    borderColor: '#2E3440'
   },
   secao: {
     marginBottom: 16
   },
   secaoTitulo: {
-    color: '#17365D',
+    color: '#E8ECF3',
     fontSize: 17,
     fontWeight: '800',
     marginBottom: 13
   },
   label: {
-    color: '#53647B',
+    color: '#B4BECD',
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 7,
     marginTop: 8
   },
   input: {
-    backgroundColor: '#F4F7FB',
+    backgroundColor: '#262B34',
     borderWidth: 1,
-    borderColor: '#DCE5F0',
+    borderColor: '#2E3440',
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 15,
-    color: '#17365D',
+    color: '#E8ECF3',
     marginBottom: 10
   },
   botaoPrincipal: {
@@ -865,7 +879,7 @@ const styles = StyleSheet.create({
     marginTop: 8
   },
   botaoCancelarEdicao: {
-    backgroundColor: '#E9EDF3',
+    backgroundColor: '#2E3440',
     borderRadius: 10,
     padding: 12,
     alignItems: 'center',
@@ -873,12 +887,12 @@ const styles = StyleSheet.create({
     marginBottom: 12
   },
   botaoCancelarTexto: {
-    color: '#53647B',
+    color: '#B4BECD',
     fontSize: 13,
     fontWeight: '900'
   },
   botaoEditarProduto: {
-    backgroundColor: '#E7F1FE',
+    backgroundColor: '#1E3350',
     padding: 9,
     borderRadius: 9,
     alignSelf: 'flex-start',
@@ -890,7 +904,7 @@ const styles = StyleSheet.create({
     fontWeight: '900'
   },
   avisoEdicao: {
-    backgroundColor: '#E7F1FE',
+    backgroundColor: '#1E3350',
     padding: 13,
     borderRadius: 12,
     marginBottom: 15
@@ -911,7 +925,7 @@ const styles = StyleSheet.create({
     fontSize: 13
   },
   valorNormal: {
-    color: '#17365D',
+    color: '#E8ECF3',
     fontSize: 15,
     fontWeight: '800'
   },
@@ -921,7 +935,7 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   produto: {
-    backgroundColor: '#F5F8FC',
+    backgroundColor: '#262B34',
     borderRadius: 13,
     padding: 14,
     marginBottom: 9,
@@ -929,7 +943,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   produtoNome: {
-    color: '#17365D',
+    color: '#E8ECF3',
     fontSize: 15,
     fontWeight: '800'
   },
@@ -944,7 +958,7 @@ const styles = StyleSheet.create({
     fontWeight: '900'
   },
   botaoExcluir: {
-    backgroundColor: '#FCEBEC',
+    backgroundColor: '#3D2226',
     padding: 10,
     borderRadius: 9,
     marginLeft: 8
@@ -962,7 +976,7 @@ const styles = StyleSheet.create({
   },
   divisor: {
     height: 1,
-    backgroundColor: '#E8EDF4',
+    backgroundColor: '#2E3440',
     marginVertical: 12
   },
   graficoItem: {
@@ -970,7 +984,7 @@ const styles = StyleSheet.create({
   },
   barraFundo: {
     height: 12,
-    backgroundColor: '#E7EEF8',
+    backgroundColor: '#2E3440',
     borderRadius: 10,
     overflow: 'hidden',
     marginTop: 7
@@ -982,9 +996,9 @@ const styles = StyleSheet.create({
   },
   menu: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#1C2027',
     borderTopWidth: 1,
-    borderTopColor: '#E4EAF2',
+    borderTopColor: '#2E3440',
     paddingTop: 10,
     paddingBottom: 9,
     justifyContent: 'space-around'

@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { num, lerData, resumo } from './calculos';
 
 const CHAVE = 'combustivel';
-const COMB = ['Gasolina', 'Etanol', 'Diesel', 'GNV'];
+const COMB = ['Gasolina', 'Etanol', 'Diesel'];
 const real = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const dec = v => v.toFixed(2).replace('.', ',');
 const hojeTxt = () => new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -133,13 +133,19 @@ export default function Combustivel({ s }) {
         </View>)}
 
         {card(a.id ? 'Editar abastecimento' : 'Novo abastecimento', <View>
-          {campo('Data (DD/MM/AAAA)', a, setA, 'data')}{campo('Quilometragem atual', a, setA, 'km', true)}
           {opcoes(COMB, a.comb, comb => setA({ ...a, comb }))}
-          {campo('Litros (GNV: m³)', a, setA, 'litros', true)}{campo('Preço por litro', a, setA, 'preco', true)}
-          {campo('Valor total (vazio = calcular)', a, setA, 'total', true)}{campo('Posto (opcional)', a, setA, 'posto')}
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>{campo('Data', a, setA, 'data')}</View>
+            <View style={{ flex: 1 }}>{campo('Km atual', a, setA, 'km', true)}</View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>{campo('Litros', { ...a }, x => setA({ ...x, total: '' }), 'litros', true)}</View>
+            <View style={{ flex: 1 }}>{campo('Preço por litro', a, x => setA({ ...x, total: '' }), 'preco', true)}</View>
+          </View>
+          {linha('Total', real(a.total ? num(a.total) : (num(a.litros) || 0) * (num(a.preco) || 0)))}
           <Text style={s.label}>Encheu o tanque?</Text>
           {opcoes(['Sim', 'Não'], a.cheio, cheio => setA({ ...a, cheio }))}
-          {botao('SALVAR ABASTECIMENTO', salvarAbast)}
+          {botao('SALVAR', salvarAbast)}
           {a.id && botao('CANCELAR', () => setA(A0()))}
         </View>)}
 
