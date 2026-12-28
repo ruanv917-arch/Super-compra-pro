@@ -4,6 +4,7 @@ import {
   ScrollView, StyleSheet, StatusBar
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Combustivel from './src/Combustivel';
 
 const CHAVE = 'superCompra';
 
@@ -426,6 +427,9 @@ export default function App() {
         >
           <Text style={styles.botaoPrincipalTexto}>+ NOVA COMPRA</Text>
         </TouchableOpacity>
+        <TouchableOpacity style={styles.botaoPrincipal} onPress={() => setTelaAtiva('Combustivel')}>
+          <Text style={styles.botaoPrincipalTexto}>⛽ COMBUSTÍVEL</Text>
+        </TouchableOpacity>
       </>
     );
   }
@@ -673,12 +677,14 @@ export default function App() {
         {telaAtiva === 'Compras' && telaCompras()}
         {telaAtiva === 'Historico' && telaHistorico()}
         {telaAtiva === 'Relatorios' && telaRelatorios()}
+        {telaAtiva === 'Combustivel' && <Combustivel s={styles} />}
       </ScrollView>
 
       <View style={styles.menu}>
         {[
           { id: 'Inicio', icone: '⌂', nome: 'Início' },
           { id: 'Compras', icone: '🛒', nome: 'Compras' },
+          { id: 'Combustivel', icone: '⛽', nome: 'Combustível' },
           { id: 'Historico', icone: '📋', nome: 'Histórico' },
           { id: 'Relatorios', icone: '📊', nome: 'Relatórios' }
         ].map(item => (

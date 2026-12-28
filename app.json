@@ -1,18 +1,23 @@
 {
   "expo": {
-    "name": "Compras De Casa",
+    "name": "Calcula Compras",
     "slug": "compras-de-casa",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "android": {
       "package": "com.comprasdecasa.app",
-      "versionCode": 1
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#17805C"
+      }
     },
     "extra": {
       "eas": {
         "projectId": "0a44c00a-032b-4448-bb78-fd5c04948983"
       }
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
