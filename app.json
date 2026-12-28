@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Calcula Compras",
+    "name": "Meus Gastos",
     "slug": "compras-de-casa",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -9,8 +9,8 @@
       "package": "com.comprasdecasa.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.png",
-        "backgroundColor": "#17805C"
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#5c0289"
       }
     },
     "extra": {
