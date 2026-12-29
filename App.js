@@ -11,6 +11,8 @@ import Despesas from './src/Despesas';
 
 const CHAVE = 'superCompra';
 
+const CESTA = ['Arroz', 'Feijão', 'Açúcar', 'Café', 'Óleo', 'Sal', 'Macarrão', 'Farinha', 'Leite', 'Pão', 'Manteiga', 'Carne', 'Frango', 'Ovos', 'Batata', 'Tomate', 'Banana'];
+
 function Principal() {
   const [nome, setNome] = useState('');
   const [quantidade, setQuantidade] = useState('1');
@@ -294,7 +296,13 @@ function Principal() {
 
                 {produtoEditandoId === item.id ? (
                   <>
-                    <Text style={styles.label}>Nome do produto</Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+            {CESTA.map(item => (
+              <TouchableOpacity key={item} style={[styles.botaoEditarProduto, nome === item && { backgroundColor: '#247FE0' }]} onPress={() => setNome(item)}>
+                <Text style={[styles.botaoEditarTexto, nome === item && { color: '#FFF' }]}>{item}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
                     <TextInput
                       style={styles.input}
                       value={nomeEditado}
@@ -479,7 +487,7 @@ function Principal() {
           <Text style={styles.label}>Nome do produto</Text>
           <TextInput
             style={styles.input}
-            placeholder="Ex: Arroz"
+            placeholder="Nome do produto"
             placeholderTextColor="#8A96A8"
             value={nome}
             onChangeText={setNome}

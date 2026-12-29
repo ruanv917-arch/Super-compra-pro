@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { num, lerData } from './calculos';
 import { chaveMes, nomeMes, gerar, situacao, doMes } from './logicaDespesas';
 
-const CATS = ['Água', 'Energia', 'Internet', 'Aluguel', 'Alimentação', 'Mercado', 'Combustível', 'Transporte', 'Saúde', 'Lazer', 'Cartão de crédito', 'Outros'];
+const CATS = ['Água', 'Energia', 'Internet', 'Aluguel', 'Alimentação', 'Lanches', 'Mercado', 'Combustível', 'Transporte', 'Saúde', 'Lazer', 'Cartão de crédito', 'Outros'];
 const real = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const dataTxt = t => t ? new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
 const F0 = () => ({ nome: '', valor: '', categoria: 'Outros', venc: dataTxt(Date.now()), pago: '', desc: '', rec: 'Não' });
@@ -63,7 +63,7 @@ export default function Despesas({ s, relatorio }) {
   };
 
   function salvar() {
-    const valor = num(f.valor), venc = lerData(f.venc), pago = f.pago ? lerData(f.pago) : null;
+    const valor = num(f.valor), venc = lerData(f.venc), pago = f.pago ? lerData(f.pago) : (f.id ? null : venc);
     if (!f.nome.trim() || !(valor > 0) || venc === null || (f.pago && pago === null)) {
       return Alert.alert('Confira', 'Nome, valor e datas (DD/MM/AAAA) precisam ser válidos.');
     }
@@ -138,9 +138,9 @@ export default function Despesas({ s, relatorio }) {
       </View>)}
       {card(f.id ? 'Editar despesa' : 'Nova despesa', <View>
         {campo('Nome', 'nome')}{campo('Valor', 'valor', true)}
-        {opcoes(CATS, f.categoria, categoria => setF({ ...f, categoria }))}
+        {opcoes(CATS, f.categoria, categoria => setF({ ...f, categoria, nome: !f.nome || CATS.includes(f.nome) ? categoria : f.nome }))}
         {f.categoria === 'Combustível' && <Text style={s.alerta}>Abastecimentos da aba Combustível já entram sozinhos. Não lance de novo.</Text>}
-        {campo('Vencimento (DD/MM/AAAA)', 'venc')}{campo('Pagamento (vazio = não paga)', 'pago')}{campo('Descrição (opcional)', 'desc')}
+        
         <Text style={s.label}>Repete todo mês?</Text>
         {opcoes(['Sim', 'Não'], f.rec, rec => setF({ ...f, rec }))}
         {botao('SALVAR DESPESA', salvar)}
@@ -149,7 +149,7 @@ export default function Despesas({ s, relatorio }) {
       {card('Contas do mês', m.contas.length ? [...m.contas].sort((a, b) => a.venc - b.venc).map(d => (
         <View key={d.id}>
           {linha(`${d.nome} • ${d.categoria}`, real(d.valor))}
-          <Text style={situacao(d) === 'Vencida' ? s.alerta : s.textoCinza}>{situacao(d)} • vence {dataTxt(d.venc)} {d.desc}</Text>
+          <Text style={situacao(d) === 'Vencida' ? s.alerta : s.textoCinza}>{situacao(d)} • {dataTxt(d.venc)}</Text>
           {opcoes(d.pago ? ['Editar', 'Excluir'] : ['Marcar paga', 'Editar', 'Excluir'], '', o => o === 'Editar' ? editar(d) : o === 'Excluir' ? excluir(d)
             : gravar({ ...db, despesas: db.despesas.map(x => x.id === d.id ? { ...x, pago: Date.now() } : x) }))}
           <View style={s.divisor} />
