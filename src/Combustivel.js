@@ -9,7 +9,7 @@ const real = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', cu
 const dec = v => v.toFixed(2).replace('.', ',');
 const hojeTxt = () => new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const V0 = { nome: '', modelo: '', ano: '', tipo: 'Carro', comb: 'Gasolina', tanque: '', consumo: '' };
-const A0 = () => ({ data: hojeTxt(), km: '', litros: '', preco: '', total: '', comb: 'Gasolina', posto: '', cheio: 'Sim' });
+const A0 = () => ({ data: hojeTxt(), km: '', litros: '', preco: null, total: '', comb: 'Gasolina', posto: '', cheio: 'Sim' });
 
 export default function Combustivel({ s }) {
   const [db, setDb] = useState(null);
@@ -32,6 +32,10 @@ export default function Combustivel({ s }) {
   const veic = db.veiculos.find(x => x.id === sel) || db.veiculos[0];
   const lista = db.abastecimentos.filter(x => veic && x.veiculo === veic.id).sort((x, y) => y.km - x.km);
   const r = resumo(lista);
+  const txt = n => n > 0 ? n.toFixed(2).replace('.', ',') : '';
+  const pTxt = a.preco ?? (lista[0] ? txt(lista[0].preco) : '');
+  const iCheio = lista.findIndex(x => x.cheio);
+  const depois = lista.slice(0, Math.max(iCheio, 0)).reduce((t, x) => t + x.total, 0);
   const media = r.media || (veic ? num(veic.consumo) || 0 : 0);
 
   const campo = (rotulo, obj, set, k, numero) => (
@@ -78,7 +82,7 @@ export default function Combustivel({ s }) {
   }
 
   function salvarAbast() {
-    const data = lerData(a.data), km = num(a.km), litros = num(a.litros), preco = num(a.preco);
+    const data = lerData(a.data), km = num(a.km), litros = num(a.litros), preco = num(pTxt);
     const total = a.total ? num(a.total) : Math.round(litros * preco * 100) / 100;
     if (data === null || data > Date.now() || !(km > 0) || !(litros > 0) || !(preco > 0) || !(total > 0)) {
       return Alert.alert('Confira', 'Data (DD/MM/AAAA), quilometragem, litros e preço precisam ser válidos.');
@@ -126,10 +130,17 @@ export default function Combustivel({ s }) {
           {linha('Consumo médio', media ? `${dec(media)} km/l` : '—')}
           {linha('Autonomia estimada', media ? `${Math.round(media * num(veic.tanque))} km` : '—')}
           {linha('Custo por km', r.custoKm ? real(r.custoKm) : '—')}
-          {linha('Gasto hoje', real(r.hoje))}{linha('Últimos 7 dias', real(r.semana))}
+          
           {linha('Este mês', real(r.mes))}{linha('Total gasto', real(r.total))}
           {botao('EDITAR VEÍCULO', () => setV(veic))}
           {botao('EXCLUIR VEÍCULO', () => excluir('Apagar o veículo e seus abastecimentos?', () => gravar({ veiculos: db.veiculos.filter(x => x.id !== veic.id), abastecimentos: db.abastecimentos.filter(x => x.veiculo !== veic.id) })))}
+        </View>)}
+
+        {iCheio >= 0 && card('Desde o tanque cheio', <View>
+          {linha('Quando completou', real(lista[iCheio].total))}
+          {linha('Abasteceu depois', real(depois))}
+          {linha('Soma', real(lista[iCheio].total + depois))}
+          {linha('Km rodados', `${lista[0].km - lista[iCheio].km} km`)}
         </View>)}
 
         {card(a.id ? 'Editar abastecimento' : 'Novo abastecimento', <View>
@@ -138,11 +149,11 @@ export default function Combustivel({ s }) {
             <View style={{ flex: 1 }}>{campo('Data', a, setA, 'data')}</View>
             <View style={{ flex: 1 }}>{campo('Km atual', a, setA, 'km', true)}</View>
           </View>
+          {campo('Preço por litro', { ...a, preco: pTxt }, x => setA({ ...x, litros: x.total ? txt(num(x.total) / num(x.preco)) : x.litros, total: x.total || txt(num(x.litros) * num(x.preco)) }), 'preco', true)}
           <View style={{ flexDirection: 'row', gap: 10 }}>
-            <View style={{ flex: 1 }}>{campo('Litros', { ...a }, x => setA({ ...x, total: '' }), 'litros', true)}</View>
-            <View style={{ flex: 1 }}>{campo('Preço por litro', a, x => setA({ ...x, total: '' }), 'preco', true)}</View>
+            <View style={{ flex: 1 }}>{campo('Valor (R$)', a, x => setA({ ...x, litros: txt(num(x.total) / num(pTxt)) }), 'total', true)}</View>
+            <View style={{ flex: 1 }}>{campo('Litros', a, x => setA({ ...x, total: txt(num(x.litros) * num(pTxt)) }), 'litros', true)}</View>
           </View>
-          {linha('Total', real(a.total ? num(a.total) : (num(a.litros) || 0) * (num(a.preco) || 0)))}
           <Text style={s.label}>Encheu o tanque?</Text>
           {opcoes(['Sim', 'Não'], a.cheio, cheio => setA({ ...a, cheio }))}
           {botao('SALVAR', salvarAbast)}
