@@ -715,9 +715,9 @@ function Principal() {
       <View style={styles.menu}>
         {[
           { id: 'Inicio', icone: '⌂', nome: 'Início' },
-          { id: 'Compras', icone: '🛒', nome: 'Compras' },
-          { id: 'Combustivel', icone: '⛽', nome: 'Combustível' },
           { id: 'Despesas', icone: '💳', nome: 'Despesas' },
+          { id: 'Compras', icone: '🛒', nome: 'Mercado' },
+          { id: 'Combustivel', icone: '⛽', nome: 'Combustível' },
           { id: 'Historico', icone: '📋', nome: 'Histórico' },
           { id: 'Relatorios', icone: '📊', nome: 'Relatórios' }
         ].map(item => (

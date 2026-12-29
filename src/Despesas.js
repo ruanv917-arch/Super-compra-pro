@@ -106,9 +106,6 @@ export default function Despesas({ s, relatorio }) {
   const historico = card('Últimos 6 meses', barras([5, 4, 3, 2, 1, 0].map(n => [nomeMes(mes - n), doMes(db, abast, mes - n).total])));
   const resumo = card('Resumo do mês', <View>
     {linha('Total geral', real(m.total))}{linha('Gasto com veículos (combustível)', real(m.comb))}
-    {linha('Pagas', `${pagas.length} • ${real(soma(pagas))}`)}
-    {linha('Pendentes', `${abertas.length - vencidas.length} • ${real(soma(abertas) - soma(vencidas))}`)}
-    {linha('Vencidas', `${vencidas.length} • ${real(soma(vencidas))}`)}
     {linha('Saldo restante', db.renda ? real(db.renda - m.total) : '—')}
     {linha('Renda comprometida', db.renda ? `${Math.round(m.total / db.renda * 100)}%` : '—')}
     {linha('Diferença do mês anterior', real(m.total - doMes(db, abast, mes - 1).total))}
@@ -146,12 +143,12 @@ export default function Despesas({ s, relatorio }) {
         {botao('SALVAR DESPESA', salvar)}
         {f.id && botao('CANCELAR', () => setF(F0()))}
       </View>)}
+      {m.comb > 0 && card('Combustível (automático)', linha('⛽ Abastecimentos do mês', real(m.comb)))}
       {card('Contas do mês', m.contas.length ? [...m.contas].sort((a, b) => a.venc - b.venc).map(d => (
         <View key={d.id}>
           {linha(`${d.nome} • ${d.categoria}`, real(d.valor))}
-          <Text style={situacao(d) === 'Vencida' ? s.alerta : s.textoCinza}>{situacao(d)} • {dataTxt(d.venc)}</Text>
-          {opcoes(d.pago ? ['Editar', 'Excluir'] : ['Marcar paga', 'Editar', 'Excluir'], '', o => o === 'Editar' ? editar(d) : o === 'Excluir' ? excluir(d)
-            : gravar({ ...db, despesas: db.despesas.map(x => x.id === d.id ? { ...x, pago: Date.now() } : x) }))}
+          <Text style={s.textoCinza}>{dataTxt(d.venc)}</Text>
+          {opcoes(['Editar', 'Excluir'], '', o => o === 'Editar' ? editar(d) : excluir(d))}
           <View style={s.divisor} />
         </View>
       )) : <Text style={s.vazio}>Nenhuma conta neste mês.</Text>)}
