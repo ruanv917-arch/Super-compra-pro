@@ -296,13 +296,7 @@ function Principal() {
 
                 {produtoEditandoId === item.id ? (
                   <>
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-            {CESTA.map(item => (
-              <TouchableOpacity key={item} style={[styles.botaoEditarProduto, nome === item && { backgroundColor: '#247FE0' }]} onPress={() => setNome(item)}>
-                <Text style={[styles.botaoEditarTexto, nome === item && { color: '#FFF' }]}>{item}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
+                    
                     <TextInput
                       style={styles.input}
                       value={nomeEditado}
@@ -484,7 +478,13 @@ function Principal() {
         <View style={styles.card}>
           <Text style={styles.secaoTitulo}>➕ Adicionar produto</Text>
 
-          <Text style={styles.label}>Nome do produto</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+            {CESTA.map(item => (
+              <TouchableOpacity key={item} style={[styles.botaoEditarProduto, nome === item && { backgroundColor: '#247FE0' }]} onPress={() => setNome(item)}>
+                <Text style={[styles.botaoEditarTexto, nome === item && { color: '#FFF' }]}>{item}</Text>
+              </TouchableOpacity>
+            ))}
+          </View><Text style={styles.label}>Nome do produto</Text>
           <TextInput
             style={styles.input}
             placeholder="Nome do produto"
